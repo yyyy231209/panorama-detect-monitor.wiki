@@ -1,8 +1,8 @@
-# 4. 架构详解 / Architecture Deep-Dive
+# 4. 架构详解
 
-> 目标：理解客户端的状态机、双路解码、渲染与重连架构。
+本页说明客户端状态机、双路解码、渲染和重连机制。
 
-## 应用状态机 / App State Machine
+## 应用状态机
 
 ```text
          ┌─────────┐
@@ -24,7 +24,7 @@
 └──────────┘
 ```
 
-## 双路视频架构 / Dual-Stream Architecture
+## 双路视频架构
 
 ```text
 TCP :5000 全景检测（H.264）
@@ -57,20 +57,20 @@ UDP :5003 状态 ──► StatsReceiver ──► UI 标签      │
 - 解析 `FPS=xx.x, detected=n`
 - 超时（> 2s 无数据）→ 状态置为超时
 
-## 渲染架构 / Rendering
+## 渲染架构
 
 ### PanoramaGpuView（全景 GPU 视图）
 
 - 用 FFmpeg `hwupload`/`hwcontext_d3d11va` 把解码帧放上 GPU
 - D3D11 纹理 + 着色器完成 2256×336 → 显示区缩放/裁剪
-- 优势：CPU 零拷贝帧显示，GPU 承担缩放，PC 高刷流畅
+- 解码帧留在 GPU，缩放由 GPU 完成，减少 CPU 侧拷贝
 
 ### VideoView（视频视图）
 
 - 兼容 ffplay 窗口嵌入 或 FFmpeg 直解显示
 - 显示 1280×720 单摄像头画面
 
-## 重连机制 / Reconnect
+## 重连机制
 
 ```text
 连接断开
@@ -81,7 +81,7 @@ UDP :5003 状态 ──► StatsReceiver ──► UI 标签      │
 两路都断开超时 → 弹窗 → 回登录页
 ```
 
-## 单实例守护 / Single-Instance Guard
+## 单实例守护
 
 - `main.cpp` 用 Windows API（`CreateToolhelp32Snapshot`）检测
   - `panorama_detect_monitor.exe`

@@ -1,6 +1,6 @@
-# 1. 快速开始 / Quick Start
+# 1. 快速开始
 
-> 目标：15 分钟内在 Windows PC 上构建并连接板端，看到全景检测画面。
+本页说明 Windows PC 的依赖安装、项目构建、板端推流验证和客户端运行步骤。
 
 ## 前置条件
 
@@ -40,7 +40,7 @@ qmake panorama_detect_monitor.pro
 mingw32-make -j4
 ```
 
-成功产物：`release/panorama_detect_monitor.exe`。
+构建产物为 `release/panorama_detect_monitor.exe`。
 
 ## 4. 确认板端推流正常（先验证再连客户端）
 
@@ -61,9 +61,9 @@ ffplay -fflags nobuffer -flags low_delay -framedrop \
 .\release\panorama_detect_monitor.exe
 ```
 
-1. 登录页输入板端 IP（如 `192.0.2.10`），可勾选"记住地址"
-2. 点确定 → 连接页 → 自动连接
-3. 成功进入显示页：全景检测画面 + 单摄像头画面 + UDP 状态
+1. 在登录页输入板端 IP（如 `192.0.2.10`）；需要保存时选中“记住地址”。
+2. 单击“确定”，客户端进入连接页并开始自动连接。
+3. 连接建立后，显示页呈现全景检测画面、单摄像头画面和 UDP 状态。
 
 ## 6. 验证要点
 

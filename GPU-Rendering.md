@@ -1,8 +1,8 @@
-# 6. GPU 渲染 / GPU Rendering
+# 6. GPU 渲染
 
-> 目标：理解 PanoramaGpuView 的 Direct3D11 + FFmpeg 硬解渲染架构，以及为什么用 GPU。
+本页说明 PanoramaGpuView 的 Direct3D11 与 FFmpeg 硬解渲染路径。
 
-## 为什么 GPU？/ Why GPU?
+## GPU 渲染的用途
 
 全景检测画面是 **2256×336 超宽幅**，且 25 FPS 实时：
 
@@ -11,9 +11,9 @@
 | CPU 软件缩放 + QImage 显示 | 高延迟、CPU 满 | 2256×336 缩放 + 反复拷贝 |
 | GPU 硬解 + D3D11 纹理 | 低延迟、CPU≈0 | 解码帧直接上 GPU，缩放由 GPU 做 |
 
-本项目选 GPU：FFmpeg `d3d11va` 硬解 + D3D11 纹理 + GPU 缩放/裁剪。
+项目使用 FFmpeg `d3d11va` 硬解、D3D11 纹理和 GPU 缩放/裁剪，避免在 CPU 侧反复转换全景帧。
 
-## 渲染管线 / Pipeline
+## 渲染管线
 
 ```text
 FFmpeg 解码帧（AVFrame）
@@ -38,7 +38,7 @@ D3D11 纹理（ID3D11Texture2D，NV12）
 | 着色器 | NV12→RGB 色转换 + 缩放采样 |
 | 交换链 | 呈现到窗口 |
 
-## 硬解 vs 软解 / HW vs SW Decode
+## 硬解 vs 软解
 
 ```text
 硬解（d3d11va）：GPU 解码 → 帧已在 GPU → 零拷贝上屏
@@ -47,13 +47,13 @@ D3D11 纹理（ID3D11Texture2D，NV12）
 
 `panoramagpuview.cpp` 优先尝试 d3d11va 硬解，失败回退软解。
 
-## 全景超宽幅处理 / Ultrawide Handling
+## 全景超宽幅处理
 
 - 源：2256×336（16:2.38 超宽比）
 - 显示：保持比例 letterbox（不拉伸变形）
 - 裁剪：可配置裁剪有效区（去黑边），GPU 采样时完成
 
-## 性能参考 / Performance
+## 性能参考
 
 | 项 | 目标 |
 |---|---|
@@ -61,7 +61,7 @@ D3D11 纹理（ID3D11Texture2D，NV12）
 | CPU 占用 | 低（GPU 承担解码+缩放）|
 | 高刷 | GPU 可支持 120Hz+ 显示 |
 
-## 调优 / Tuning
+## 调优
 
 | 手段 | 效果 |
 |---|---|
@@ -70,7 +70,7 @@ D3D11 纹理（ID3D11Texture2D，NV12）
 | 只保留最新帧（丢旧帧）| 降低延迟 |
 | 显示区域裁剪黑边 | 减少采样量 |
 
-## 常见问题 / Issues
+## 常见问题
 
 | 问题 | 原因/解决 |
 |---|---|

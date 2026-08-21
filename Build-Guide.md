@@ -1,6 +1,6 @@
-# 2. 构建指南 / Build Guide
+# 2. 构建指南
 
-> 目标：在任何 Windows PC 上可复现构建本项目。
+> 在 Windows PC 上从源码构建本项目所需的环境与步骤。
 
 ## 环境要求
 
@@ -60,7 +60,7 @@ win32 {
 $env:MSYS2_ROOT = "D:/msys64"
 ```
 
-> 如果你的 MSYS2 装在别处，改路径即可；不想设环境变量也可以直接改 .pro。
+> MSYS2 安装在其他目录时，应同步修改路径。也可以直接在 `.pro` 文件中指定路径。
 
 ## 构建
 
@@ -72,7 +72,7 @@ qmake panorama_detect_monitor.pro
 mingw32-make -j4
 ```
 
-### Qt Creator（推荐）
+### Qt Creator
 
 1. File → Open File or Project → 选 `panorama_detect_monitor.pro`
 2. 编译器选 **MSYS2 UCRT64 g++**（Kit 配置）

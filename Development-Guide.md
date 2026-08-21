@@ -1,8 +1,8 @@
-# 9. 开发指南 / Development Guide
+# 9. 开发指南
 
-> 目标：了解代码结构、如何扩展功能、如何参与贡献。
+本页说明代码结构、功能扩展位置和贡献流程。
 
-## 代码结构 / Code Structure
+## 代码结构
 
 ```text
 panorama-detect-monitor/
@@ -21,7 +21,7 @@ panorama-detect-monitor/
 └── README.md / CONTRIBUTING.md
 ```
 
-## 关键入口 / Key Entry Points
+## 关键入口
 
 | 需求 | 改哪里 |
 |---|---|
@@ -33,7 +33,7 @@ panorama-detect-monitor/
 | 改 UDP 状态 | `statsreceiver.cpp` |
 | 加新页面 | 仿照 connectionpage 新建 `.ui` + class，在 main.cpp 接入 |
 
-## 扩展思路 / Extension Ideas
+## 功能扩展
 
 ### 多板端监控
 
@@ -60,14 +60,14 @@ panorama-detect-monitor/
 
 板端若推音频（如告警音），客户端可加音频解码播放。
 
-## 开发约定 / Conventions
+## 开发约定
 
 - **C++17 + Qt 6**，类 PascalCase、方法 camelCase
 - 平台相关代码用 `#ifdef Q_OS_WIN` 保护
 - 不硬编码真实 IP / 本机绝对路径
 - UI 与业务分离（`.ui` 只做布局）
 
-## 贡献流程 / Contributing
+## 贡献流程
 
 1. Fork + 分支
 2. 修改 + 本地构建验证（`qmake && mingw32-make`）
@@ -77,7 +77,7 @@ panorama-detect-monitor/
 
 详见 [CONTRIBUTING.md](https://github.com/yyyy231209/panorama-detect-monitor/blob/master/CONTRIBUTING.md)。
 
-## 验收清单 / Acceptance
+## 本地验证
 
 - 全景检测画面正常（GPU 渲染）
 - 单摄像头画面正常
