@@ -61,7 +61,7 @@ ffplay -fflags nobuffer -flags low_delay -framedrop \
 .\release\panorama_detect_monitor.exe
 ```
 
-1. 登录页输入板端 IP（如 `192.168.1.100`），可勾选"记住地址"
+1. 登录页输入板端 IP（如 `192.0.2.10`），可勾选"记住地址"
 2. 点确定 → 连接页 → 自动连接
 3. 成功进入显示页：全景检测画面 + 单摄像头画面 + UDP 状态
 

@@ -65,7 +65,7 @@ QString text = QString::fromUtf8(datagram);
 
 ### 超时判定
 
-- 3 秒无数据 → 视为超时 → UI 显示"UDP状态超时" → 自动重启监听
+- 2 秒无数据 → 视为超时 → UI 显示"UDP状态超时" → 自动重启监听
 
 ## ffplay 快速验证 / Quick Verify
 

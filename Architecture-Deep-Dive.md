@@ -55,7 +55,7 @@ UDP :5003 状态 ──► StatsReceiver ──► UI 标签      │
 
 - 监听 UDP 5003（`QUdpSocket` + ShareAddress/ReuseAddressHint）
 - 解析 `FPS=xx.x, detected=n`
-- 超时（> 3s 无数据）→ 状态置为超时
+- 超时（> 2s 无数据）→ 状态置为超时
 
 ## 渲染架构 / Rendering
 
